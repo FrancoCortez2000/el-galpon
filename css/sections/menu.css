@@ -122,6 +122,12 @@
   align-self: center;
 }
 
+/* Bebidas y postres: cada plato tiene distinta cantidad de opciones, así que
+   la foto arranca a la altura del título para que queden todas parejas */
+.dish--compact .dish__art:has(.art--photo) {
+  align-self: start;
+}
+
 .dish__title {
   display: flex;
   flex-wrap: wrap;
@@ -210,6 +216,12 @@
   .dish__title {
     grid-area: title;
     align-self: end;
+  }
+
+  /* Bebidas y postres: el título arriba, a la par de la foto; si la foto es
+     más alta que el texto, el espacio sobrante queda bajo la descripción */
+  .dish--compact {
+    grid-template-rows: auto 1fr;
   }
 
   .dish__desc {
