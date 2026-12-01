@@ -5,12 +5,16 @@
      cart     → lista del pedido, delivery (con barrio) o retiro, totales
      details  → nombre, teléfono, dirección, pago y aclaraciones
      sent     → número de pedido y confirmación de que se abrió WhatsApp
+                (en modo demo: el mensaje que le llegaría al local)
 
    Al enviar:
      1. Se arma el mensaje con un número de pedido y se abre WhatsApp
         (link real, para que ningún navegador lo bloquee).
      2. En paralelo, el pedido se registra en la base (si está
         conectada) y aparece en el panel, en Pedidos.
+   En modo demo (G.config.demo) no se abre WhatsApp ni se registra nada:
+   se muestra el mensaje, arranca el seguimiento simulado y el carrito
+   queda vacío para el próximo pedido.
 
    En escritorio el panel queda fijo al costado del menú; en celulares se
    abre como hoja desde abajo (eso lo maneja js/modules/ui.js).
@@ -266,7 +270,7 @@ window.Galpon = window.Galpon || {};
           <p class="order__number">Pedido <strong>#${esc(lastOrder ? lastOrder.number : '')}</strong></p>
           <p class="order__sent-title" tabindex="-1">¡Pedido hecho!</p>
           <p>En la versión real se abre WhatsApp con este mensaje. Así le llegaría al local:</p>
-          <div class="chat-preview">
+          <div class="chat-preview" tabindex="0" role="region" aria-label="Mensaje del pedido">
             <p class="chat-preview__bubble">${G.whatsapp.toHtml(lastOrder ? lastOrder.message : '')}</p>
           </div>
           <p class="order__tracking-hint">En esta demo el seguimiento avanza solo, como si el local fuera cambiando el estado del pedido.</p>
@@ -438,8 +442,8 @@ window.Galpon = window.Galpon || {};
     const message = G.whatsapp.buildMessage({ number, lines: snap.lines, totals, mode: customer.mode, zone, customer });
 
     if (G.config.demo) {
-      lastOrder = { number, message, total: totals.total, paymentId: customer.payment, mode: customer.mode };
-      G.tracker.startDemo({ number, mode: customer.mode });
+      lastOrder = { number, message, total: totals.total, paymentId: customer.payment, mode: customer.mode, createdAt: Date.now() };
+      G.tracker.startDemo({ number, mode: customer.mode, createdAt: lastOrder.createdAt });
       customer.notes = '';
       goTo('sent');
       /* No hay que reenviar nada: el pedido terminó y el próximo arranca vacío */
@@ -491,8 +495,10 @@ window.Galpon = window.Galpon || {};
       } else if ('back' in t.dataset) {
         goTo('cart');
       } else if ('showTracker' in t.dataset) {
-        /* Lo escuchan ui.js (cierra la hoja en celulares) y tracker.js (abre el detalle) */
-        document.dispatchEvent(new CustomEvent('galpon:show-tracker'));
+        /* Lo escuchan ui.js (cierra la hoja en celulares) y tracker.js (abre el detalle).
+           Va el pedido por si el cliente lo había dejado de seguir. */
+        const detail = lastOrder && { number: lastOrder.number, mode: lastOrder.mode, createdAt: lastOrder.createdAt };
+        document.dispatchEvent(new CustomEvent('galpon:show-tracker', { detail }));
       } else if ('newOrder' in t.dataset) {
         G.cart.clear();
         goTo('cart');

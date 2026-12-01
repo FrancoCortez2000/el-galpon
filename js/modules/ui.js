@@ -137,7 +137,8 @@ window.Galpon = window.Galpon || {};
     /* Links que dependen de datos opcionales */
     const ig = $('[data-instagram]');
     if (ig) {
-      const handle = G.config.instagram;
+      /* En la demo no se muestra aunque haya un usuario cargado */
+      const handle = G.config.demo ? '' : G.config.instagram;
       ig.closest('li, p').hidden = !handle;
       if (handle) {
         ig.href = `https://instagram.com/${encodeURIComponent(handle)}`;
@@ -149,6 +150,9 @@ window.Galpon = window.Galpon || {};
       el.closest('li, p').hidden = Boolean(G.config.demo);
       el.href = `https://wa.me/${G.config.whatsapp}`;
     });
+    /* Si quedaron ocultos todos los links del pie, la lista tampoco ocupa lugar */
+    const footerLinks = $('.site-footer__links');
+    if (footerLinks) footerLinks.hidden = $$('li', footerLinks).every((li) => li.hidden);
     /* Textos que cambian en la demo (ej. "se abre WhatsApp" → "te mostramos el mensaje") */
     if (G.config.demo) {
       $$('[data-demo-text]').forEach((el) => {

@@ -26,6 +26,13 @@ test('lunes 00:15 sigue el turno del domingo (cruza medianoche)', () => {
   assert.equal(G.hours.status(new Date('2026-12-07T03:15:00Z')).open, true);
 });
 
+test('domingo 00:30 sigue el turno del sábado (cruza el fin de semana)', () => {
+  assert.deepEqual(
+    { ...G.hours.status(new Date('2026-12-06T03:30:00Z')) },
+    { open: true, label: 'Abierto ahora, cerramos a las 01:00' }
+  );
+});
+
 test('parts da día y minutos de Argentina', () => {
   assert.deepEqual({ ...G.hours.parts(new Date('2026-12-04T23:00:00Z')) }, { day: 5, minutes: 1200 });
 });

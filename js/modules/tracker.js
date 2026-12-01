@@ -10,6 +10,9 @@
        La base pide número Y teléfono: nadie puede ver un pedido ajeno.
      · Cuando el pedido se entrega o se cancela deja de consultar, y el ícono
        se va solo una hora después (o antes, con "Dejar de seguir").
+     · En modo demo no hay base: el estado sale del tiempo desde que se hizo
+       el pedido (recibido → en preparación → en camino → entregado en un
+       minuto) y se recalcula cada 3 segundos y al recargar la página.
    ============================================================================= */
 window.Galpon = window.Galpon || {};
 
@@ -73,10 +76,28 @@ window.Galpon = window.Galpon || {};
     render();
   }
 
-  function expired(o) {
+  function expired(o, now = Date.now()) {
     if (!o || !o.number) return true;
-    if (Date.now() - o.createdAt > MAX_AGE_MS) return true;
-    return Boolean(o.finalAt && Date.now() - o.finalAt > KEEP_FINAL_MS);
+    if (now - o.createdAt > MAX_AGE_MS) return true;
+    return Boolean(o.finalAt && now - o.finalAt > KEEP_FINAL_MS);
+  }
+
+  /**
+   * Pedido guardado → pedido a seguir mostrando, o null si ya no corresponde.
+   * Un pedido demo vuelve con el estado que le toca por el tiempo transcurrido.
+   * No toca la página ni el almacenamiento (se prueba en tests/tracker.test.js).
+   */
+  function restore(saved, { now = Date.now(), apiEnabled = G.api.enabled() } = {}) {
+    if (!saved || !saved.number) return null;
+    /* Un pedido real sin base para consultarlo quedaría trabado */
+    if (!saved.demo && !apiEnabled) return null;
+    let o = saved;
+    if (saved.demo) {
+      const status = demoStatus(now - saved.createdAt);
+      const deliveredAt = saved.createdAt + DEMO_STEPS[0][0];
+      o = { ...saved, status, finalAt: saved.finalAt || (FINAL.includes(status) ? deliveredAt : null) };
+    }
+    return expired(o, now) ? null : o;
   }
 
   /* --------------------------------------------------------------- Vista */
@@ -172,6 +193,7 @@ window.Galpon = window.Galpon || {};
   /* ---------------------------------------------------------------- API */
   G.tracker = {
     demoStatus,
+    restore,
 
     init() {
       root = $('[data-tracker]');
@@ -197,29 +219,27 @@ window.Galpon = window.Galpon || {};
       });
       /* "Ver el seguimiento" desde la comanda. Se abre después de que el clic
          termine de propagarse (si no, el cierre por clic afuera lo cerraría). */
-      document.addEventListener('galpon:show-tracker', () => {
+      document.addEventListener('galpon:show-tracker', (e) => {
         setTimeout(() => {
+          /* Si lo había dejado de seguir, se vuelve a seguir desde la hora del pedido */
+          if (!order && G.config.demo && e.detail) G.tracker.startDemo(e.detail);
           if (!order) return;
           openPop();
           btn.focus();
         }, 0);
       });
 
-      let saved = G.storage.get(STORAGE_KEY, null);
-      /* Un pedido real guardado sin base para consultarlo quedaría trabado: se descarta */
-      if (saved && !saved.demo && !G.api.enabled()) {
-        G.storage.remove(STORAGE_KEY);
-        saved = null;
+      const saved = G.storage.get(STORAGE_KEY, null);
+      order = restore(saved);
+      if (!order) {
+        if (saved) G.storage.remove(STORAGE_KEY);
+        return;
       }
-      if (saved && !expired(saved)) {
-        order = saved;
-        render();
-        if (!FINAL.includes(order.status)) {
-          check();
-          startPolling();
-        }
-      } else if (saved) {
-        G.storage.remove(STORAGE_KEY);
+      save();
+      render();
+      if (!FINAL.includes(order.status)) {
+        check();
+        startPolling();
       }
     },
 
@@ -232,8 +252,9 @@ window.Galpon = window.Galpon || {};
     },
 
     /** Demo: sigue un pedido que no existe; el estado avanza solo por tiempo */
-    startDemo({ number, mode }) {
-      order = { number, phone: '', mode, status: 'Nuevo', createdAt: Date.now(), checkedAt: Date.now(), finalAt: null, demo: true };
+    startDemo({ number, mode, createdAt = Date.now() }) {
+      const status = demoStatus(Date.now() - createdAt);
+      order = { number, phone: '', mode, status, createdAt, checkedAt: Date.now(), finalAt: FINAL.includes(status) ? Date.now() : null, demo: true };
       save();
       render();
       startPolling();
