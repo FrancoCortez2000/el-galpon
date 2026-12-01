@@ -175,6 +175,8 @@ window.Galpon = window.Galpon || {};
       });
       /* Si se agranda la ventana con la hoja abierta, se cierra */
       sheetQuery.addEventListener('change', closeSheet);
+      /* "Ver el seguimiento": la hoja se cierra para dejar ver el header */
+      document.addEventListener('galpon:show-tracker', closeSheet);
 
       G.cart.subscribe((_, change) => {
         updateBar();

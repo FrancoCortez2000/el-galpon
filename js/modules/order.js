@@ -269,11 +269,12 @@ window.Galpon = window.Galpon || {};
           <div class="chat-preview">
             <p class="chat-preview__bubble">${G.whatsapp.toHtml(lastOrder ? lastOrder.message : '')}</p>
           </div>
-          <p class="order__tracking-hint">Seguilo desde el ícono de arriba: en esta demo avanza solo.</p>
+          <p class="order__tracking-hint">En esta demo el seguimiento avanza solo, como si el local fuera cambiando el estado del pedido.</p>
           ${payment && payment.showAlias ? transferTemplate(lastOrder.total) : ''}
         </div>
         <div class="order__foot">
-          <button type="button" class="btn btn--primary btn--block" data-new-order>Empezar otro pedido</button>
+          <button type="button" class="btn btn--primary btn--block" data-show-tracker>Ver el seguimiento</button>
+          <button type="button" class="btn btn--ghost btn--block" data-new-order>Empezar otro pedido</button>
         </div>
       </div>`;
   }
@@ -487,6 +488,9 @@ window.Galpon = window.Galpon || {};
         G.remote.refresh();
       } else if ('back' in t.dataset) {
         goTo('cart');
+      } else if ('showTracker' in t.dataset) {
+        /* Lo escuchan ui.js (cierra la hoja en celulares) y tracker.js (abre el detalle) */
+        document.dispatchEvent(new CustomEvent('galpon:show-tracker'));
       } else if ('newOrder' in t.dataset) {
         G.cart.clear();
         goTo('cart');

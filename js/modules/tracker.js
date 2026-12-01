@@ -195,6 +195,15 @@ window.Galpon = window.Galpon || {};
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && timer) check();
       });
+      /* "Ver el seguimiento" desde la comanda. Se abre después de que el clic
+         termine de propagarse (si no, el cierre por clic afuera lo cerraría). */
+      document.addEventListener('galpon:show-tracker', () => {
+        setTimeout(() => {
+          if (!order) return;
+          openPop();
+          btn.focus();
+        }, 0);
+      });
 
       let saved = G.storage.get(STORAGE_KEY, null);
       /* Un pedido real guardado sin base para consultarlo quedaría trabado: se descarta */
