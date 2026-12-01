@@ -9,9 +9,6 @@ supabase/.branches/
 .env
 .env.*
 
-.vercel
-.env*
-
 # Documentos de trabajo locales (no van al repo)
 docs/superpowers/
 .superpowers/
