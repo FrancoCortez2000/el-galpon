@@ -39,6 +39,7 @@ window.Galpon = window.Galpon || {};
     const el = $('[data-announcement]');
     if (!el) return;
     const messages = [];
+    if (G.config.demo) messages.push('Proyecto de portfolio: los pedidos no son reales.');
     if (!G.config.ordersOpen) messages.push('Pausamos los pedidos por un rato. Volvé a intentar en unos minutos.');
     if (G.config.notice) messages.push(G.config.notice);
     el.hidden = !messages.length;
@@ -143,6 +144,8 @@ window.Galpon = window.Galpon || {};
       }
     }
     $$('[data-whatsapp-link]').forEach((el) => {
+      /* En la demo el número no es real: el link no se muestra */
+      el.closest('li, p').hidden = Boolean(G.config.demo);
       el.href = `https://wa.me/${G.config.whatsapp}`;
     });
     $$('[data-year]').forEach((el) => {

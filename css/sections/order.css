@@ -284,6 +284,29 @@
   outline: none;
 }
 
+/* Demo: el mensaje que le llegaría al local, como un chat */
+.chat-preview {
+  max-height: 22rem;
+  overflow-y: auto;
+  padding: var(--sp-3);
+  border: 2px solid var(--c-ink);
+  border-radius: var(--radius-sm);
+  background: var(--c-paper);
+}
+
+.chat-preview__bubble {
+  margin-left: auto;
+  max-width: 34ch;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--c-green) 16%, #fff);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.15);
+  color: var(--c-ink);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
 /* =============================================================================
    ESCRITORIO: panel fijo al costado
    ============================================================================= */

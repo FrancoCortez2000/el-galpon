@@ -16,6 +16,16 @@ window.Galpon = window.Galpon || {};
 Galpon.config = {
   name: 'El Galpón',
 
+  /* MODO DEMO (versión publicada para el portfolio)
+     · Muestra un cartel avisando que los pedidos no son reales.
+     · Al enviar el pedido no abre WhatsApp: muestra en la página el
+       mensaje que le llegaría al local.
+     · El seguimiento del pedido avanza solo, por tiempo.
+     · Oculta los links de WhatsApp e Instagram.
+     Para volver a la versión real: demo en false, completar `supabase`
+     y poner el número de WhatsApp del local. */
+  demo: true,
+
   /* Conexión con la base de datos Supabase (ver docs/INSTALACION.md).
      Se copian de Supabase → Project Settings → API.
        url  → "Project URL" (https://xxxxx.supabase.co)
@@ -24,8 +34,8 @@ Galpon.config = {
      Vacío = el sitio usa los datos de este archivo y de js/data/menu.js,
      los pedidos solo se envían por WhatsApp y el panel no funciona. */
   supabase: {
-    url: 'https://whmgjzjvaskonwvcdssf.supabase.co',
-    key: 'sb_publishable_dK79wvxUrsZ2S954yYG5cA_mUVLJLx_',
+    url: '',
+    key: '',
     timeoutMs: 10000,
   },
 
@@ -67,7 +77,7 @@ Galpon.config = {
 
   /* Datos para transferir (se muestran a quien elige un pago con `showAlias`) */
   transfer: {
-    alias: 'elgalpon.burgers',
+    alias: 'alias.de.ejemplo',
     holder: 'El Galpón',
   },
 
@@ -88,7 +98,7 @@ Galpon.config = {
   },
 
   /* Redes (dejar en '' para ocultar) */
-  instagram: 'elgalpon.burgers',
+  instagram: '',
 
   /* Horarios por día. 0 = domingo … 6 = sábado.
      Cada día es una lista de turnos ['apertura', 'cierre'] en formato 24 h.

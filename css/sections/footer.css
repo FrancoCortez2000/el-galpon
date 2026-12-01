@@ -41,6 +41,16 @@
   text-underline-offset: 3px;
 }
 
+.site-footer__credit {
+  font-weight: 600;
+}
+
+.site-footer__credit a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .site-footer__fine {
   font-size: var(--fs-sm);
   opacity: 0.85;

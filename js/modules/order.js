@@ -141,7 +141,9 @@ window.Galpon = window.Galpon || {};
           <span class="transfer__alias" data-alias>${esc(alias)}</span>
           <button type="button" class="transfer__copy" data-copy-alias>Copiar alias</button>
         </p>
-        <p class="transfer__note">${holder ? `A nombre de ${esc(holder)}. ` : ''}Después mandanos el comprobante por WhatsApp.</p>
+        <p class="transfer__note">${G.config.demo
+          ? 'Es un alias de ejemplo: no transfieras.'
+          : `${holder ? `A nombre de ${esc(holder)}. ` : ''}Después mandanos el comprobante por WhatsApp.`}</p>
       </div>`;
   }
 
@@ -232,18 +234,52 @@ window.Galpon = window.Galpon || {};
         <div class="order__foot">
           ${pausedNotice()}
           <p class="order__summary" data-summary>${summaryText(snap)}</p>
+          ${G.config.demo ? demoSendTemplate() : whatsappSendTemplate()}
+        </div>
+      </form>`;
+  }
+
+  /* Demo: un botón (no un link), así ningún clic puede abrir WhatsApp */
+  function demoSendTemplate() {
+    return `
+          <button type="submit" class="btn btn--whatsapp btn--block" data-send${G.config.ordersOpen ? '' : ' disabled'}>Enviar pedido</button>
+          <p class="order__fine">Es una demo: en vez de abrir WhatsApp te mostramos el mensaje que recibiría el local.</p>`;
+  }
+
+  function whatsappSendTemplate() {
+    return `
           <!-- Link real (no window.open): funciona aunque el navegador bloquee ventanas emergentes.
                El href definitivo se arma al hacer clic, después de validar. -->
           <a class="btn btn--whatsapp btn--block${G.config.ordersOpen ? '' : ' is-disabled'}" href="${esc(G.whatsapp.url(''))}" target="_blank" rel="noopener" data-send${G.config.ordersOpen ? '' : ' aria-disabled="true"'}>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             Enviar pedido por WhatsApp
           </a>
-          <p class="order__fine">Se abre WhatsApp con el pedido ya escrito: solo tocás enviar.</p>
+          <p class="order__fine">Se abre WhatsApp con el pedido ya escrito: solo tocás enviar.</p>`;
+  }
+
+  /* Demo: en vez de "abrí WhatsApp", el mensaje tal cual le llegaría al local */
+  function demoSentView() {
+    const payment = lastOrder && paymentOf(lastOrder.paymentId);
+    return `
+      <div class="order__view">
+        <div class="order__scroll order__sent">
+          <p class="order__number">Pedido <strong>#${esc(lastOrder ? lastOrder.number : '')}</strong></p>
+          <p class="order__sent-title" tabindex="-1">¡Pedido hecho!</p>
+          <p>En la versión real se abre WhatsApp con este mensaje. Así le llegaría al local:</p>
+          <div class="chat-preview">
+            <p class="chat-preview__bubble">${G.whatsapp.toHtml(lastOrder ? lastOrder.message : '')}</p>
+          </div>
+          <p class="order__tracking-hint">Seguilo desde el ícono de arriba: en esta demo avanza solo.</p>
+          ${payment && payment.showAlias ? transferTemplate(lastOrder.total) : ''}
         </div>
-      </form>`;
+        <div class="order__foot">
+          <button type="button" class="btn btn--primary btn--block" data-new-order>Empezar otro pedido</button>
+        </div>
+      </div>`;
   }
 
   function sentView() {
+    if (G.config.demo) return demoSentView();
     const payment = lastOrder && paymentOf(lastOrder.paymentId);
     return `
       <div class="order__view">
@@ -377,10 +413,9 @@ window.Galpon = window.Galpon || {};
   }
 
   function send(link, e) {
-    if (!G.config.ordersOpen) {
-      e.preventDefault();
-      return;
-    }
+    /* En la demo nunca se navega: el botón solo muestra el mensaje */
+    if (!G.config.ordersOpen || G.config.demo) e.preventDefault();
+    if (!G.config.ordersOpen) return;
     if (customer.mode === 'delivery' && !G.catalog.zone(customer.zone)) {
       /* El barrio dejó de existir (lo cambiaron en el panel): volvemos a elegirlo */
       e.preventDefault();
@@ -400,6 +435,15 @@ window.Galpon = window.Galpon || {};
     const payment = paymentOf(customer.payment);
 
     const message = G.whatsapp.buildMessage({ number, lines: snap.lines, totals, mode: customer.mode, zone, customer });
+
+    if (G.config.demo) {
+      lastOrder = { number, message, total: totals.total, paymentId: customer.payment, mode: customer.mode };
+      G.tracker.startDemo({ number, mode: customer.mode });
+      customer.notes = '';
+      goTo('sent');
+      return;
+    }
+
     /* El navegador navega con el href que tenga el link al terminar el clic */
     link.href = G.whatsapp.url(message);
     lastOrder = { number, url: link.href, total: totals.total, paymentId: customer.payment };

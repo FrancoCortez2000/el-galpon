@@ -55,6 +55,17 @@ window.Galpon = window.Galpon || {};
       return out.join('\n');
     },
 
+    /**
+     * El mensaje como HTML para mostrarlo en la página (modo demo):
+     * escapa todo, *negrita* de WhatsApp → <strong>, saltos → <br>.
+     */
+    toHtml(message) {
+      return G.dom
+        .esc(message)
+        .replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    },
+
     /** Link al chat con el mensaje cargado. Se usa en un <a> real (ver order.js). */
     url(message) {
       const base = `https://wa.me/${G.config.whatsapp}`;
