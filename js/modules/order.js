@@ -442,6 +442,8 @@ window.Galpon = window.Galpon || {};
       G.tracker.startDemo({ number, mode: customer.mode });
       customer.notes = '';
       goTo('sent');
+      /* No hay que reenviar nada: el pedido terminó y el próximo arranca vacío */
+      G.cart.clear();
       return;
     }
 
@@ -553,6 +555,8 @@ window.Galpon = window.Galpon || {};
 
       G.cart.subscribe((snap, change) => {
         if (view === 'sent' && change.type === 'add') view = 'cart';
+        /* La vista "enviado" muestra el último pedido, no el carrito actual */
+        else if (view === 'sent') return;
         if (view === 'details' && snap.count) {
           updateDetailsInPlace(snap);
           return;
@@ -567,6 +571,11 @@ window.Galpon = window.Galpon || {};
       if (!paymentOf(customer.payment)) customer.payment = G.config.payments[0].id;
       if (view === 'details') updateDetailsInPlace(G.cart.snapshot());
       else render();
+    },
+
+    /** ¿Se está mostrando la vista "enviado"? (la hoja no se cierra aunque el carrito quede vacío) */
+    isSent() {
+      return view === 'sent';
     },
 
     /** Total con el modo de entrega actual (lo usa la barra inferior en celulares) */

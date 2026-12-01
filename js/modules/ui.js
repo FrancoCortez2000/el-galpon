@@ -114,7 +114,8 @@ window.Galpon = window.Galpon || {};
     document.body.classList.toggle('has-order-bar', hasItems);
     $('[data-bar-count]', bar).textContent = `${snap.count} ${snap.count === 1 ? 'producto' : 'productos'}`;
     $('[data-bar-total]', bar).textContent = G.format.money(G.order.currentTotal());
-    if (!hasItems) closeSheet();
+    /* Sin productos se cierra la hoja, salvo que esté mostrando el pedido recién hecho */
+    if (!hasItems && !G.order.isSent()) closeSheet();
   }
 
   function bumpBar() {
@@ -148,6 +149,12 @@ window.Galpon = window.Galpon || {};
       el.closest('li, p').hidden = Boolean(G.config.demo);
       el.href = `https://wa.me/${G.config.whatsapp}`;
     });
+    /* Textos que cambian en la demo (ej. "se abre WhatsApp" → "te mostramos el mensaje") */
+    if (G.config.demo) {
+      $$('[data-demo-text]').forEach((el) => {
+        el.textContent = el.dataset.demoText;
+      });
+    }
     $$('[data-year]').forEach((el) => {
       el.textContent = new Date().getFullYear();
     });

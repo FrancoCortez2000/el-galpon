@@ -77,7 +77,8 @@ Galpon.config = {
 
   /* Datos para transferir (se muestran a quien elige un pago con `showAlias`) */
   transfer: {
-    alias: 'alias.de.ejemplo',
+    /* Demo: más de 20 caracteres, así no puede ser el alias real de nadie */
+    alias: 'alias.de.ejemplo.no.transferir',
     holder: 'El Galpón',
   },
 

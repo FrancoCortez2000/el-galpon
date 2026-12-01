@@ -44,6 +44,16 @@ Funciona igual en el celular: el pedido se abre como una hoja desde abajo.
 - **Números de pedido legibles.** Cuatro caracteres sin letras que se
   confunden por teléfono (sin 0/O ni 1/I).
 
+## Tecnologías
+
+- **Sitio:** HTML, CSS (variables, grid, `color-mix`) y JavaScript moderno,
+  sin librerías. Ilustraciones en SVG generadas desde JavaScript.
+- **Tests:** test runner nativo de Node (`node --test`) cargando los scripts
+  en `node:vm`.
+- **Publicación:** GitHub Pages con GitHub Actions.
+- **Versión con backend:** Supabase (PostgreSQL, funciones SQL, seguridad por
+  filas, autenticación y almacenamiento de fotos) y `supabase-js` en el panel.
+
 ## Decisiones técnicas
 
 - **Sin framework ni build.** Para una página de este tamaño alcanza con

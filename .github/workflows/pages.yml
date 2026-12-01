@@ -2,6 +2,8 @@
 # Solo sube los archivos del sitio público: el panel (admin.html, js/admin,
 # css/pages), la base de datos (supabase/), la documentación y los tests
 # quedan en el repositorio pero no se publican.
+# En el repo: Settings → Pages → Source tiene que ser "GitHub Actions"
+# ("Deploy from a branch" publicaría todo, panel incluido).
 name: Publicar en GitHub Pages
 
 on:
@@ -14,9 +16,10 @@ permissions:
   pages: write
   id-token: write
 
+# Un deploy a la vez; el que está en curso termina siempre
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
