@@ -39,7 +39,6 @@ window.Galpon = window.Galpon || {};
     const el = $('[data-announcement]');
     if (!el) return;
     const messages = [];
-    if (G.config.demo) messages.push('Proyecto de portfolio: los pedidos no son reales.');
     if (!G.config.ordersOpen) messages.push('Pausamos los pedidos por un rato. Volvé a intentar en unos minutos.');
     if (G.config.notice) messages.push(G.config.notice);
     el.hidden = !messages.length;

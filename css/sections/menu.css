@@ -105,12 +105,21 @@
   grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: var(--sp-4);
   align-items: start;
+  /* En las dos columnas de bebidas y postres el plato se estira al alto del
+     de al lado: el contenido queda arriba y la foto, centrada junto a su texto */
+  align-content: start;
   padding-block: var(--sp-5);
   border-bottom: 1px solid rgb(35 31 28 / 0.18);
 }
 
+/* Las ilustraciones se apoyan abajo (al pasar a doble crecen hacia arriba);
+   las fotos van centradas respecto del texto del plato. */
 .dish__art {
   align-self: end;
+}
+
+.dish__art:has(.art--photo) {
+  align-self: center;
 }
 
 .dish__title {
