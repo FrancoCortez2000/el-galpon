@@ -196,8 +196,7 @@
   .dish {
     grid-template-columns: 5.5rem minmax(0, 1fr);
     grid-template-areas:
-      'art title'
-      'art desc'
+      'art intro'
       'variants variants'
       'extras extras'
       'foot foot';
@@ -213,19 +212,10 @@
     grid-area: art;
   }
 
-  .dish__title {
-    grid-area: title;
-    align-self: end;
-  }
-
-  /* Bebidas y postres: el título arriba, a la par de la foto; si la foto es
-     más alta que el texto, el espacio sobrante queda bajo la descripción */
-  .dish--compact {
-    grid-template-rows: auto 1fr;
-  }
-
-  .dish__desc {
-    grid-area: desc;
+  /* Nombre y descripción centrados respecto de la foto */
+  .dish__intro {
+    grid-area: intro;
+    align-self: center;
   }
 
   .dish__variants {
@@ -260,8 +250,44 @@
   column-gap: var(--sp-6);
 }
 
+/* Foto al lado del nombre y la descripción; opciones, extras, precio y botón
+   abajo a todo el ancho (sin columna vacía bajo la foto). El pie va siempre
+   abajo: en cada fila de dos, los botones "Agregar" quedan a la misma altura. */
 .dish--compact {
   grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-areas:
+    'art intro'
+    'variants variants'
+    'extras extras'
+    'foot foot';
+  grid-template-rows: auto auto auto 1fr;
+  row-gap: 0;
+}
+
+.dish--compact .dish__body {
+  display: contents;
+}
+
+.dish--compact .dish__art {
+  grid-area: art;
+}
+
+.dish--compact .dish__intro {
+  grid-area: intro;
+  align-self: start;
+}
+
+.dish--compact .dish__variants {
+  grid-area: variants;
+}
+
+.dish--compact .dish__extras {
+  grid-area: extras;
+}
+
+.dish--compact .dish__foot {
+  grid-area: foot;
+  align-self: end;
 }
 
 .dish--compact .dish__desc {

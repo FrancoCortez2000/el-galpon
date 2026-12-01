@@ -59,11 +59,13 @@ window.Galpon = window.Galpon || {};
       <article class="dish dish--${layout}${soldOut ? ' is-sold-out' : ''}" data-product="${esc(product.id)}">
         <div class="dish__art" data-art>${G.art.render(product, variant)}</div>
         <div class="dish__body">
-          <div class="dish__title">
-            <h4 class="dish__name">${esc(product.name)}</h4>
-            ${product.tag && !soldOut ? `<span class="dish__tag">${esc(product.tag)}</span>` : ''}
+          <div class="dish__intro">
+            <div class="dish__title">
+              <h4 class="dish__name">${esc(product.name)}</h4>
+              ${product.tag && !soldOut ? `<span class="dish__tag">${esc(product.tag)}</span>` : ''}
+            </div>
+            <p class="dish__desc">${esc(product.description)}</p>
           </div>
-          <p class="dish__desc">${esc(product.description)}</p>
           ${soldOut ? '' : variantsTemplate(product, variant)}
           ${soldOut ? '' : extrasTemplate(product)}
           <div class="dish__foot">
