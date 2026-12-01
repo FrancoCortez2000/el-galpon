@@ -39,6 +39,10 @@ Galpon.config = {
   locale: 'es-AR',
   currency: 'ARS',
 
+  /* Zona horaria del local: abierto/cerrado se calcula con esta hora,
+     no con la del dispositivo de quien visita la página. */
+  timeZone: 'America/Argentina/Buenos_Aires',
+
   /* Pausa general de pedidos y aviso arriba de la página.
      Con la base conectada se manejan desde el panel. */
   ordersOpen: true,

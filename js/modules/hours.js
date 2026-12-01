@@ -34,12 +34,35 @@ window.Galpon = window.Galpon || {};
     return out;
   }
 
+  const WEEKDAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  let partsFormatter = null;
+
   G.hours = {
+    /**
+     * Día de la semana y minutos desde las 00:00 en la hora del local
+     * (G.config.timeZone), sin importar la zona horaria del dispositivo.
+     * @returns {{day:number, minutes:number}}
+     */
+    parts(date = new Date()) {
+      if (!partsFormatter) {
+        partsFormatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: G.config.timeZone,
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        });
+      }
+      const p = Object.fromEntries(partsFormatter.formatToParts(date).map((x) => [x.type, x.value]));
+      return { day: WEEKDAYS[p.weekday], minutes: Number(p.hour) * 60 + Number(p.minute) };
+    },
+
     /**
      * @returns {{open:boolean, label:string}}
      */
     status(now = new Date()) {
-      const t = now.getDay() * DAY + now.getHours() * 60 + now.getMinutes();
+      const { day: today, minutes } = this.parts(now);
+      const t = today * DAY + minutes;
       const intervals = weekIntervals(G.config.schedule);
 
       /* ¿Abierto? (t + WEEK cubre el turno del sábado que termina el domingo) */
@@ -61,7 +84,6 @@ window.Galpon = window.Galpon || {};
       });
       if (!next) return { open: false, label: 'Cerrado por ahora' };
 
-      const today = now.getDay();
       let when;
       if (next.day === today && bestDelta < DAY) when = 'hoy';
       else if (next.day === (today + 1) % 7) when = 'mañana';
@@ -83,7 +105,7 @@ window.Galpon = window.Galpon || {};
     /** Tabla de horarios con el día de hoy resaltado */
     renderTable(container) {
       if (!container) return;
-      const today = new Date().getDay();
+      const today = this.parts().day;
       container.innerHTML = DISPLAY_ORDER.map((day) => {
         const shifts = G.config.schedule[day] || [];
         /* Un turno por renglón (domingo tiene mediodía y noche) */
