@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>El Galpón | Hamburguesas a la parrilla</title>
+  <meta name="description" content="Hamburguesas a la parrilla, bebidas y postres. Armá tu pedido en dos minutos y mandalo por WhatsApp: delivery o retiro en el local.">
+  <meta name="theme-color" content="#A32D1F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Vista previa al compartir el link -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="El Galpón | Hamburguesas a la parrilla">
+  <meta property="og:description" content="Armá tu pedido en dos minutos: delivery o retiro en el local.">
+  <meta property="og:locale" content="es_AR">
+
+  <!-- Tipografías: Big Shoulders Stencil (títulos) + Archivo (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Stencil:opsz,wght@10..72,700..900&display=swap">
+
+  <!-- Estilos: base primero, después componentes y secciones -->
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/global.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/art.css">
+  <link rel="stylesheet" href="css/sections/header.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/steps.css">
+  <link rel="stylesheet" href="css/sections/menu.css">
+  <link rel="stylesheet" href="css/sections/order.css">
+  <link rel="stylesheet" href="css/sections/info.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
+</head>
+<body>
+  <a class="skip-link" href="#menu">Ir directo al menú</a>
+
+  <!-- Filtros SVG compartidos -------------------------------------------- -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Sombra corrida, como una segunda tinta mal registrada -->
+      <filter id="print-offset" x="-10%" y="-10%" width="125%" height="125%">
+        <feOffset in="SourceAlpha" dx="6" dy="6" result="offset"/>
+        <feFlood flood-color="#231F1C" flood-opacity="0.2"/>
+        <feComposite in2="offset" operator="in" result="shadow"/>
+        <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <!-- Bordes de pintura de esténcil para el título -->
+      <filter id="paint-rough">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ================================================================ HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="El Galpón, volver al inicio">El Galpón</a>
+      <nav class="site-nav" aria-label="Secciones">
+        <a href="#menu">Menú</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#horarios">Horarios y delivery</a>
+      </nav>
+      <!-- Seguimiento del último pedido (aparece solo después de pedir) -->
+      <div class="tracker" data-tracker hidden>
+        <button type="button" class="tracker__btn" data-tracker-toggle aria-expanded="false" aria-controls="tracker-pop">
+          <svg class="tracker__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="tracker__dot" aria-hidden="true"></span>
+          <span class="tracker__label" data-tracker-label></span>
+        </button>
+        <div class="tracker__pop" id="tracker-pop" data-tracker-pop role="region" aria-label="Seguimiento de tu pedido" hidden></div>
+      </div>
+      <a class="btn btn--primary btn--sm site-header__cta" href="#menu">Pedir ahora</a>
+    </div>
+  </header>
+
+  <!-- Aviso general (pedidos pausados o texto cargado en el panel) -->
+  <div class="announcement" data-announcement role="status" hidden>
+    <p class="container"></p>
+  </div>
+
+  <main id="inicio">
+    <!-- ================================================================ HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 class="hero__title" id="hero-title">El Galpón</h1>
+
+        <div class="hero__copy">
+          <p class="status" data-status>Consultando horario…</p>
+          <p class="hero__lead">Hamburguesas a la parrilla, pan de papa y papas cortadas a mano.</p>
+          <a class="btn btn--mustard btn--lg" href="#menu">Armar mi pedido</a>
+          <dl class="hero__facts">
+            <div><dt>Delivery</dt><dd data-config="delivery.eta">35 a 45 min</dd></div>
+            <div><dt>Retiro en el local</dt><dd data-config="pickup.eta">20 min</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__art" data-hero-art aria-hidden="true"></div>
+      </div>
+      <div class="hero__counter" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========================================================== CÓMO PEDIR -->
+    <section class="steps" id="como-pedir" aria-labelledby="steps-title">
+      <div class="container">
+        <h2 class="steps__title" id="steps-title">Pedir lleva dos minutos</h2>
+        <ol class="steps__list">
+          <li>
+            <strong>Elegí del menú</strong>
+            <span>Tocá «Agregar» en lo que quieras. Tu pedido se va anotando en la comanda.</span>
+          </li>
+          <li>
+            <strong>Completá tus datos</strong>
+            <span>Delivery o retiro, nombre, dirección y cómo pagás. Los recordamos para la próxima.</span>
+          </li>
+          <li>
+            <strong>Envialo por WhatsApp</strong>
+            <span>Se abre el chat con el pedido escrito. Tocás enviar y te confirmamos.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================ MENÚ -->
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="menu-title">Menú</h2>
+          <p>Precios finales en pesos.</p>
+        </header>
+
+        <div class="menu-layout">
+          <div class="menu-main">
+            <nav class="menu-tabs" aria-label="Categorías del menú" data-menu-tabs></nav>
+            <!-- Se completa con js/modules/menu.js a partir de js/data/menu.js -->
+            <div data-menu></div>
+          </div>
+
+          <!-- Comanda: panel del pedido (fijo en escritorio, hoja en celulares) -->
+          <aside class="order" id="pedido" aria-labelledby="order-title" data-order>
+            <div class="order__ticket">
+              <div class="order__head">
+                <h2 class="order__title" id="order-title" tabindex="-1">Tu pedido</h2>
+                <button type="button" class="order__close" data-sheet-close aria-label="Cerrar el pedido">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="order__body" data-order-view></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== HORARIOS Y DELIVERY -->
+    <section class="info" id="horarios" aria-labelledby="info-title">
+      <div class="container">
+        <h2 class="section-title" id="info-title">Horarios y delivery</h2>
+        <div class="info__grid">
+          <div class="info__block">
+            <h3>Horarios</h3>
+            <p class="status status--plain" data-status></p>
+            <dl class="hours" data-hours></dl>
+          </div>
+
+          <div class="info__block">
+            <h3>Delivery</h3>
+            <p>Tarda <span data-config="delivery.eta">35 a 45 min</span>. Llegamos a estos barrios:</p>
+            <!-- Se completa con las zonas de js/config.js o del panel -->
+            <dl class="zones" data-zones></dl>
+            <p data-free-from hidden></p>
+          </div>
+
+          <div class="info__block">
+            <h3>Retiro en el local</h3>
+            <address>
+              <span data-config="address.street">Av. de los Galpones 1234</span><br>
+              <span data-config="address.city">Rosario, Santa Fe</span>
+            </address>
+            <p>Lo tenés listo en <span data-config="pickup.eta">20 min</span>.</p>
+            <p><a class="link" href="#" data-config-href="address.mapsUrl" target="_blank" rel="noopener">Ver en el mapa</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================ FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">El Galpón</p>
+      <ul class="site-footer__links">
+        <li><a href="#" data-whatsapp-link target="_blank" rel="noopener">Escribinos por WhatsApp</a></li>
+        <li><a href="#" data-instagram target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <p class="site-footer__fine">© <span data-year>2026</span> El Galpón. Precios sujetos a cambios sin previo aviso.</p>
+    </div>
+  </footer>
+
+  <!-- Barra "Ver mi pedido" (solo celulares) -->
+  <div class="order-bar" data-order-bar hidden>
+    <button type="button" class="order-bar__btn" aria-controls="pedido" aria-expanded="false">
+      <span class="order-bar__label">Ver mi pedido</span>
+      <span class="order-bar__count" data-bar-count></span>
+      <span class="order-bar__total" data-bar-total></span>
+    </button>
+  </div>
+  <div class="sheet-backdrop" data-sheet-backdrop hidden></div>
+
+  <!-- Aviso breve al agregar (lectores de pantalla también lo anuncian) -->
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <!-- Scripts: el orden importa (config y datos → utilidades → módulos → arranque) -->
+  <script src="js/config.js" defer></script>
+  <script src="js/data/menu.js" defer></script>
+  <script src="js/utils/helpers.js" defer></script>
+  <script src="js/modules/api.js" defer></script>
+  <script src="js/modules/catalog.js" defer></script>
+  <script src="js/modules/remote.js" defer></script>
+  <script src="js/modules/cart.js" defer></script>
+  <script src="js/modules/hours.js" defer></script>
+  <script src="js/modules/art.js" defer></script>
+  <script src="js/modules/whatsapp.js" defer></script>
+  <script src="js/modules/ui.js" defer></script>
+  <script src="js/modules/menu.js" defer></script>
+  <script src="js/modules/order.js" defer></script>
+  <script src="js/modules/tracker.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

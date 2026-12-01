@@ -1,0 +1,324 @@
+/* =============================================================================
+   MENÚ
+   -----------------------------------------------------------------------------
+   Pizarrón de carta: filas separadas por líneas, no tarjetas. Las
+   hamburguesas van grandes (layout "full"); bebidas y postres en dos
+   columnas compactas (layout "compact").
+   ============================================================================= */
+.menu-section {
+  padding-block: var(--sp-7) var(--sp-9);
+}
+
+.menu-layout {
+  display: grid;
+  /* minmax(0, …): sin esto la fila de pestañas ensancha la columna en celulares */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-7);
+  align-items: start;
+}
+
+@media (min-width: 64em) {
+  .menu-layout {
+    grid-template-columns: minmax(0, 1fr) var(--order-w);
+  }
+}
+
+/* ----- Pestañas de categoría (fijas al hacer scroll) ----- */
+.menu-tabs {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 20;
+  display: flex;
+  gap: var(--sp-2);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: var(--sp-3) var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--c-sheet);
+  border-bottom: 2px solid var(--c-ink);
+}
+
+.menu-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-tab {
+  flex: none;
+  padding: var(--sp-1) var(--sp-4);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-tab:hover {
+  background: rgb(35 31 28 / 0.08);
+}
+
+.menu-tab.is-active {
+  background: var(--c-ink);
+  color: var(--c-paint);
+}
+
+@media (min-width: 64em) {
+  .menu-tabs {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* ----- Categoría ----- */
+.menu-category {
+  padding-top: var(--sp-6);
+  /* header + pestañas */
+  scroll-margin-top: calc(var(--header-h) + 3.5rem);
+}
+
+.menu-category + .menu-category {
+  margin-top: var(--sp-6);
+}
+
+.menu-category__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-4);
+  padding-bottom: var(--sp-3);
+  border-bottom: 3px solid var(--c-ink);
+}
+
+.menu-category__title {
+  font-size: clamp(var(--fs-2xl), 6vw, var(--fs-3xl));
+  color: var(--c-oxide);
+}
+
+.menu-category__note {
+  color: var(--c-zinc);
+  max-width: 48ch;
+}
+
+/* ----- Plato ----- */
+.dish {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+  padding-block: var(--sp-5);
+  border-bottom: 1px solid rgb(35 31 28 / 0.18);
+}
+
+.dish__art {
+  align-self: end;
+}
+
+.dish__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.dish__name {
+  font-size: var(--fs-xl);
+  font-variation-settings: 'opsz' 36;
+}
+
+.dish__tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-mustard);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transform: rotate(-3deg);
+}
+
+.dish__desc {
+  margin-top: var(--sp-1);
+  color: var(--c-zinc);
+  max-width: 48ch;
+}
+
+.dish__variants {
+  margin-top: var(--sp-3);
+}
+
+.dish__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.dish__price {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dish__in-cart {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-oxide);
+}
+
+.dish__in-cart:empty {
+  display: none;
+}
+
+.dish__add {
+  margin-left: auto;
+}
+
+/* Celulares: ilustración al lado del nombre y opciones a todo el ancho,
+   así no queda una columna vacía debajo del dibujo. */
+@media (max-width: 39.99em) {
+  .dish {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'art title'
+      'art desc'
+      'variants variants'
+      'extras extras'
+      'foot foot';
+    column-gap: var(--sp-4);
+    row-gap: 0;
+  }
+
+  .dish__body {
+    display: contents;
+  }
+
+  .dish__art {
+    grid-area: art;
+  }
+
+  .dish__title {
+    grid-area: title;
+    align-self: end;
+  }
+
+  .dish__desc {
+    grid-area: desc;
+  }
+
+  .dish__variants {
+    grid-area: variants;
+  }
+
+  .dish__foot {
+    grid-area: foot;
+  }
+
+  .dish__extras {
+    grid-area: extras;
+  }
+}
+
+/* Hamburguesas: ilustración más grande */
+@media (min-width: 40em) {
+  .dish--full {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+
+  .dish--full .dish__name {
+    font-size: var(--fs-2xl);
+  }
+}
+
+/* Bebidas y postres: dos columnas compactas */
+.menu-category--compact .menu-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  column-gap: var(--sp-6);
+}
+
+.dish--compact {
+  grid-template-columns: 5rem minmax(0, 1fr);
+}
+
+.dish--compact .dish__desc {
+  font-size: var(--fs-sm);
+}
+
+/* ----- Agotado (se marca en el panel) ----- */
+.dish.is-sold-out .dish__art {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.dish.is-sold-out .dish__name,
+.dish.is-sold-out .dish__price {
+  color: var(--c-zinc);
+}
+
+.dish__sold-out {
+  margin-left: auto;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--c-oxide);
+  border-radius: var(--radius-sm);
+  color: var(--c-oxide);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  transform: rotate(-3deg);
+}
+
+/* ----- Extras (plegados debajo de las opciones) ----- */
+.dish__extras {
+  margin-top: var(--sp-3);
+}
+
+.dish__extras summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 2.25rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dish__extras summary::-webkit-details-marker {
+  display: none;
+}
+
+.dish__extras summary::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: var(--border);
+  border-radius: 50%;
+  font-size: var(--fs-md);
+  line-height: 1;
+}
+
+.dish__extras[open] summary::before {
+  content: '−';
+}
+
+.dish__extras-count {
+  color: var(--c-oxide);
+  font-variant-numeric: tabular-nums;
+}
+
+.dish__extras-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+/* Extra marcado: tilde adelante del nombre */
+.choice--check input:checked + span::before {
+  content: '✓';
+  font-weight: 700;
+}

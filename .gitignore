@@ -1,0 +1,17 @@
+# Dependencias de Node (solo la CLI de Supabase): se reinstalan con npm install
+node_modules/
+
+# Archivos temporales de la CLI de Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Variables locales
+.env
+.env.*
+
+.vercel
+.env*
+
+# Documentos de trabajo locales (no van al repo)
+docs/superpowers/
+.superpowers/

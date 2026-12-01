@@ -1,0 +1,141 @@
+/* =============================================================================
+   HERO: la pared de chapa roja con el nombre pintado
+   -----------------------------------------------------------------------------
+   La chapa acanalada es un degradé que se repite cada 28px. Una costura con
+   remaches cruza la pared y abajo hay un mostrador de madera donde apoya la
+   hamburguesa.
+   ============================================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--c-oxide);
+  background-image:
+    linear-gradient(180deg, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.22)),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07), rgb(0 0 0 / 0.16) 50%, rgb(255 255 255 / 0.07));
+  background-size: 100% 100%, 28px 100%;
+  color: var(--c-paint);
+}
+
+/* Costura entre dos chapas, con remaches */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58%;
+  height: 14px;
+  background:
+    radial-gradient(circle, rgb(0 0 0 / 0.35) 0 2.5px, rgb(255 255 255 / 0.22) 3px 4px, transparent 4.5px) 14px 0 / 56px 14px repeat-x,
+    linear-gradient(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.28)) 0 50% / 100% 2px no-repeat;
+  pointer-events: none;
+}
+
+.hero :focus-visible {
+  outline-color: var(--c-mustard);
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'title'
+    'copy'
+    'art';
+  padding-top: var(--sp-6);
+}
+
+/* Nombre pintado con esténcil */
+.hero__title {
+  grid-area: title;
+  font-size: var(--fs-hero);
+  font-weight: 900;
+  font-variation-settings: 'opsz' 72;
+  line-height: 0.8;
+  letter-spacing: 0;
+  margin-left: -0.03em;
+  color: var(--c-paint);
+  filter: url(#paint-rough);
+  white-space: nowrap;
+}
+
+.hero__copy {
+  grid-area: copy;
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-5);
+  padding-top: var(--sp-5);
+}
+
+.hero__lead {
+  max-width: 26ch;
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.hero .status {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.25);
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+  font-size: var(--fs-sm);
+}
+
+.hero__facts dt {
+  opacity: 0.8;
+}
+
+.hero__facts dd {
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+
+.hero__art {
+  grid-area: art;
+  position: relative;
+  z-index: 1;
+  width: min(78%, 18rem);
+  justify-self: center;
+  margin-top: var(--sp-4);
+  /* La tabla de la ilustración apoya justo sobre el mostrador */
+  margin-bottom: -5%;
+}
+
+/* Mostrador de madera */
+.hero__counter {
+  position: relative;
+  height: 2.25rem;
+  border-top: 3px solid var(--c-ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 140px, rgb(0 0 0 / 0.18) 140px 142px),
+    linear-gradient(180deg, #8A5A33, var(--c-wood));
+}
+
+@media (min-width: 52em) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      'title title'
+      'copy art';
+    column-gap: var(--sp-6);
+    padding-top: var(--sp-7);
+  }
+
+  .hero__copy {
+    align-self: start;
+    padding-bottom: var(--sp-8);
+  }
+
+  .hero__art {
+    width: min(100%, 34rem);
+    justify-self: end;
+    align-self: end;
+    /* Se monta sobre el nombre pintado */
+    margin-top: calc(var(--fs-hero) * -0.62);
+  }
+}

@@ -1,0 +1,40 @@
+/* =============================================================================
+   ILUSTRACIONES
+   -----------------------------------------------------------------------------
+   Las genera js/modules/art.js. La única animación automática del sitio es
+   la caída de capas de la hamburguesa (en el hero al cargar, y en el menú
+   cuando el cliente pasa de simple a doble o triple).
+   ============================================================================= */
+.art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Fotos: cuadradas, con el mismo marco y sombra corrida de las ilustraciones */
+.art--photo {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-sheet-dark);
+  box-shadow: 5px 5px 0 rgb(35 31 28 / 0.2);
+}
+
+.art-layer.is-drop {
+  animation: layer-drop 560ms var(--ease-bounce) both;
+  animation-delay: calc(var(--i, 0) * 85ms);
+}
+
+@keyframes layer-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-160px);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0);
+  }
+}

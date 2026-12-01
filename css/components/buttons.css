@@ -1,0 +1,104 @@
+/* =============================================================================
+   BOTONES
+   -----------------------------------------------------------------------------
+   .btn + una variante de color (--primary, --mustard, --whatsapp, --ghost)
+   + un tamaño opcional (--sm, --lg, --block).
+   Sombra corrida de tinta, como las ilustraciones: al presionar, el botón
+   "se imprime" sobre la sombra.
+   ============================================================================= */
+.btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-paint);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 2.75rem;
+  padding: var(--sp-2) var(--sp-5);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-print);
+  transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out), background-color 0.15s;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--c-ink);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--c-ink);
+}
+
+.btn--primary {
+  --btn-bg: var(--c-oxide);
+  --btn-fg: #fff;
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--c-oxide-dark);
+}
+
+.btn--mustard {
+  --btn-bg: var(--c-mustard);
+  --btn-fg: var(--c-ink);
+}
+
+.btn--whatsapp {
+  --btn-bg: var(--c-green);
+  --btn-fg: #fff;
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--c-ink);
+  box-shadow: none;
+}
+
+.btn--ghost:hover,
+.btn--ghost:active {
+  transform: none;
+  box-shadow: none;
+  background: rgb(35 31 28 / 0.08);
+}
+
+.btn--sm {
+  min-height: 2.5rem;
+  padding: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
+.btn--lg {
+  min-height: 3.5rem;
+  padding: var(--sp-3) var(--sp-6);
+  font-size: var(--fs-md);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* Deshabilitado (pedidos pausados) */
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}

@@ -1,0 +1,498 @@
+/* =============================================================================
+   COMANDA (panel "Tu pedido")
+   -----------------------------------------------------------------------------
+   Un ticket de papel kraft con bordes troquelados.
+     ≥ 64em  fijo al costado del menú (sticky)
+     < 64em  hoja que sube desde abajo + barra "Ver mi pedido"
+   El breakpoint debe coincidir con `sheetQuery` en js/modules/ui.js.
+   ============================================================================= */
+.order {
+  --kraft-text: #4A3B2A; /* texto secundario legible sobre kraft */
+}
+
+.order__ticket {
+  --bite: 7px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-5) var(--sp-5) var(--sp-6);
+  background-color: var(--c-kraft);
+  /* fibras sutiles del papel */
+  background-image:
+    repeating-linear-gradient(115deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(25deg, rgb(0 0 0 / 0.03) 0 1px, transparent 1px 7px);
+  /* bordes troquelados arriba y abajo */
+  -webkit-mask:
+    radial-gradient(var(--bite) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--bite) * 2.6) 51% repeat-x,
+    radial-gradient(var(--bite) at 50% 100%, #0000 98%, #000) 50% 100% / calc(var(--bite) * 2.6) 51% repeat-x;
+  mask:
+    radial-gradient(var(--bite) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--bite) * 2.6) 51% repeat-x,
+    radial-gradient(var(--bite) at 50% 100%, #0000 98%, #000) 50% 100% / calc(var(--bite) * 2.6) 51% repeat-x;
+}
+
+.order__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-3);
+  border-bottom: 2px dashed rgb(35 31 28 / 0.55);
+}
+
+.order__title {
+  font-size: var(--fs-2xl);
+}
+
+.order__title:focus {
+  outline: none;
+}
+
+.order__close {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-paper);
+}
+
+.order__close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.order__body,
+.order__view {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.order__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--sp-3) var(--sp-4);
+  /* lugar para que el contorno de foco no se corte */
+  padding-inline: 4px;
+  margin-inline: -4px;
+}
+
+.order__foot {
+  flex: none;
+  display: grid;
+  gap: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 2px dashed rgb(35 31 28 / 0.55);
+}
+
+/* ----- Vacío ----- */
+.order__empty {
+  display: grid;
+  gap: var(--sp-1);
+  padding-block: var(--sp-6) var(--sp-4);
+  color: var(--kraft-text);
+}
+
+.order__empty strong {
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+}
+
+/* ----- Líneas ----- */
+.order-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  border-bottom: 1px dashed rgb(35 31 28 / 0.4);
+}
+
+.order-line__name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.order-line__name span {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--kraft-text);
+}
+
+.order-line__total {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-line.is-flash {
+  animation: line-flash 1s var(--ease-out);
+}
+
+@keyframes line-flash {
+  from {
+    background: rgb(237 180 34 / 0.9);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+/* ----- Delivery / retiro ----- */
+.order__modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+.order__label {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+/* ----- Totales ----- */
+.totals {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.totals dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.totals__grand {
+  align-items: baseline;
+  margin-top: var(--sp-1);
+  padding-top: var(--sp-2);
+  border-top: 2px solid var(--c-ink);
+}
+
+.totals__grand dt,
+.totals__grand dd {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.order__hint {
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* ----- Datos ----- */
+.order__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-1) 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.order__back::before {
+  content: '‹';
+  font-size: var(--fs-xl);
+  line-height: 0.8;
+  text-decoration: none;
+}
+
+.notice {
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 4px solid var(--c-ink);
+  background: rgb(255 255 255 / 0.4);
+  font-size: var(--fs-sm);
+}
+
+.order .field + fieldset.field,
+.order fieldset.field + .field {
+  margin-top: var(--sp-4);
+}
+
+.order .field input,
+.order .field textarea {
+  background: var(--c-paper);
+}
+
+.order .field__hint,
+.order .field__optional {
+  color: var(--kraft-text);
+}
+
+.order__summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.order__summary strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.order__fine {
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--kraft-text);
+}
+
+/* ----- Enviado ----- */
+.order__sent {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  padding-top: var(--sp-5);
+}
+
+.order__sent-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.order__sent-title:focus {
+  outline: none;
+}
+
+/* =============================================================================
+   ESCRITORIO: panel fijo al costado
+   ============================================================================= */
+@media (min-width: 64em) {
+  .order {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-4));
+  }
+
+  .order__ticket {
+    max-height: calc(100vh - var(--header-h) - var(--sp-6));
+  }
+
+  .order__close,
+  .order-bar,
+  .sheet-backdrop {
+    display: none !important;
+  }
+
+  body.has-order-bar {
+    padding-bottom: 0;
+  }
+}
+
+/* =============================================================================
+   CELULARES Y TABLETS: hoja deslizable
+   ============================================================================= */
+@media (max-width: 63.99em) {
+  .order {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 70;
+    visibility: hidden;
+    transform: translateY(calc(100% + 2rem));
+    transition: transform 0.32s var(--ease-out), visibility 0s linear 0.32s;
+  }
+
+  .order.is-open {
+    visibility: visible;
+    transform: none;
+    transition: transform 0.32s var(--ease-out);
+  }
+
+  .order__ticket {
+    max-height: 92dvh;
+    max-width: 36rem;
+    margin-inline: auto;
+    padding-bottom: calc(var(--sp-5) + env(safe-area-inset-bottom));
+    /* abajo no hace falta troquelado: toca el borde de la pantalla */
+    -webkit-mask: radial-gradient(var(--bite) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--bite) * 2.6) 100% repeat-x;
+    mask: radial-gradient(var(--bite) at 50% 0, #0000 98%, #000) 50% 0 / calc(var(--bite) * 2.6) 100% repeat-x;
+  }
+
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    background: rgb(35 31 28 / 0.55);
+  }
+
+  /* Barra inferior */
+  .order-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    padding: var(--sp-3) var(--gutter) calc(var(--sp-3) + env(safe-area-inset-bottom));
+    background: var(--c-sheet);
+    border-top: 3px solid var(--c-ink);
+  }
+
+  .order-bar__btn {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+    max-width: 36rem;
+    min-height: 3.25rem;
+    margin-inline: auto;
+    padding: var(--sp-2) var(--sp-4);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--c-oxide);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: var(--shadow-print);
+    text-align: left;
+  }
+
+  .order-bar__label {
+    font-size: var(--fs-md);
+  }
+
+  .order-bar__count {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  .order-bar__total {
+    margin-left: auto;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .order-bar.is-bump .order-bar__btn {
+    animation: bar-bump 0.35s var(--ease-bounce);
+  }
+
+  @keyframes bar-bump {
+    40% {
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* =============================================================================
+   ZONA, PAUSA, TRANSFERENCIA Y NÚMERO DE PEDIDO
+   ============================================================================= */
+.order__zone {
+  margin-top: var(--sp-4);
+}
+
+.order .field__hint:not([id]) {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.notice--paused {
+  margin-bottom: 0;
+  border-left-color: var(--c-oxide);
+  font-weight: 600;
+}
+
+/* Datos para transferir */
+.transfer {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px dashed var(--c-ink);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.45);
+  font-size: var(--fs-sm);
+}
+
+.transfer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.transfer__alias {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  user-select: all;
+}
+
+.transfer__copy {
+  min-height: 2.25rem;
+  padding: var(--sp-1) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-paper);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.transfer__copy:hover {
+  background: #fff;
+}
+
+.transfer__note {
+  color: var(--kraft-text);
+}
+
+/* Número de pedido */
+.order__number {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--kraft-text);
+}
+
+.order__number strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-4xl);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--c-ink);
+}
+
+/* Extras de cada línea y aviso de seguimiento */
+.order-line__extras {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--kraft-text);
+}
+
+.order__tracking-hint {
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 4px solid var(--c-ink);
+  background: rgb(255 255 255 / 0.4);
+  font-size: var(--fs-sm);
+}

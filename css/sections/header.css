@@ -1,0 +1,260 @@
+/* =============================================================================
+   HEADER
+   ============================================================================= */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 40;
+  background: var(--c-sheet);
+  border-bottom: 3px solid var(--c-ink);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  height: var(--header-h);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 900;
+  font-variation-settings: 'opsz' 40;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--c-oxide);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: none;
+  gap: var(--sp-5);
+  margin-left: auto;
+}
+
+.site-nav a {
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: none;
+  padding-block: var(--sp-1);
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover {
+  border-bottom-color: currentColor;
+}
+
+.site-header__cta {
+  margin-left: auto;
+}
+
+@media (min-width: 52em) {
+  .site-nav {
+    display: flex;
+  }
+
+  .site-header__cta {
+    margin-left: var(--sp-2);
+  }
+}
+
+/* =============================================================================
+   AVISO GENERAL (debajo del header)
+   ============================================================================= */
+.announcement {
+  padding-block: var(--sp-3);
+  border-bottom: 3px solid var(--c-ink);
+  background: var(--c-mustard);
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.announcement.is-paused {
+  background: var(--c-ink);
+  color: var(--c-paint);
+}
+
+/* =============================================================================
+   SEGUIMIENTO DEL PEDIDO (ícono en el header)
+   -----------------------------------------------------------------------------
+   Discreto: un botón chico con un punto de color según el estado. En
+   celulares solo se ve el ícono; en pantallas anchas, número y estado.
+   ============================================================================= */
+.tracker {
+  --dot: var(--c-mustard);
+  position: relative;
+  margin-left: auto;
+}
+
+.tracker[data-status='en-preparacion'] { --dot: #E07A1F; }
+.tracker[data-status='listo'],
+.tracker[data-status='entregado'] { --dot: var(--c-green); }
+.tracker[data-status='cancelado'] { --dot: var(--c-zinc); }
+
+.tracker:not([hidden]) + .site-header__cta {
+  margin-left: var(--sp-2);
+}
+
+.tracker__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 2.5rem;
+  padding: var(--sp-1) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--c-paper);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.tracker__btn:hover {
+  background: #fff;
+}
+
+.tracker__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Punto de estado, sobre el ícono */
+.tracker__dot {
+  position: absolute;
+  top: 0.35rem;
+  left: 1.85rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--c-paper);
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.tracker.is-changed .tracker__dot {
+  animation: tracker-pulse 1.2s ease-out 3;
+}
+
+@keyframes tracker-pulse {
+  0% { box-shadow: 0 0 0 0 var(--dot); }
+  100% { box-shadow: 0 0 0 0.6rem transparent; }
+}
+
+.tracker__label {
+  display: none;
+}
+
+.tracker__label span {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+@media (min-width: 52em) {
+  .tracker {
+    margin-left: var(--sp-3);
+  }
+
+  .tracker__label {
+    display: inline;
+  }
+}
+
+/* Detalle (se abre debajo del header, alineado a la derecha) */
+.tracker__pop {
+  position: fixed;
+  top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--sp-2));
+  right: var(--gutter);
+  z-index: 45;
+  display: grid;
+  gap: var(--sp-2);
+  width: min(21rem, calc(100vw - 2 * var(--gutter)));
+  padding: var(--sp-4) var(--sp-5);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-kraft);
+  box-shadow: var(--shadow-print);
+}
+
+.tracker__title {
+  font-size: var(--fs-sm);
+  color: #4A3B2A;
+}
+
+.tracker__status {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tracker__msg {
+  font-weight: 500;
+}
+
+/* Pasos: recibido → preparación → en camino → entregado */
+.tracker__steps {
+  display: grid;
+  gap: var(--sp-1);
+  margin-block: var(--sp-1);
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.tracker__steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: #4A3B2A;
+}
+
+.tracker__steps li::before {
+  content: '';
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  border: 2px solid var(--c-ink);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.tracker__steps li.is-done::before {
+  background: var(--c-ink);
+}
+
+.tracker__steps li.is-current {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+
+.tracker__steps li.is-current::before {
+  background: var(--dot);
+}
+
+.tracker__meta {
+  font-size: var(--fs-sm);
+  color: #4A3B2A;
+}
+
+.tracker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding-top: var(--sp-2);
+  border-top: 2px dashed rgb(35 31 28 / 0.4);
+  font-size: var(--fs-sm);
+}
+
+.tracker__stop {
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

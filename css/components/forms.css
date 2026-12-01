@@ -1,0 +1,237 @@
+/* =============================================================================
+   CONTROLES DE FORMULARIO
+   -----------------------------------------------------------------------------
+   .choice   opción tipo píldora (tamaño, sabor, medio de pago)
+   .mode     tarjeta grande de radio (delivery / retiro)
+   .field    campo de texto con etiqueta, ayuda y error
+   .stepper  contador − 1 +
+   ============================================================================= */
+
+/* ----- Píldoras de opción ----- */
+.choices,
+.dish__variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.choice {
+  position: relative;
+  display: inline-flex;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.7rem;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.choice small {
+  font-size: inherit;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.choice input:hover + span {
+  background: rgb(35 31 28 / 0.08);
+}
+
+.choice input:checked + span {
+  background: var(--c-ink);
+  color: var(--c-paint);
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+/* ----- Tarjetas de modo de entrega ----- */
+.mode {
+  position: relative;
+  display: block;
+}
+
+.mode input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.mode span {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-paper);
+  line-height: 1.25;
+}
+
+.mode strong {
+  font-size: var(--fs-sm);
+}
+
+.mode small {
+  font-size: var(--fs-sm);
+  color: var(--c-zinc);
+}
+
+.mode input:checked + span {
+  background: var(--c-ink);
+  color: var(--c-paint);
+}
+
+.mode input:checked + span small {
+  color: var(--c-sheet-dark);
+}
+
+.mode input:focus-visible + span {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 2px;
+}
+
+/* ----- Campos ----- */
+.field {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.field + .field {
+  margin-top: var(--sp-4);
+}
+
+.field__label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+legend.field__label {
+  margin-bottom: var(--sp-2);
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--c-zinc);
+}
+
+.field__hint {
+  font-size: var(--fs-sm);
+  color: var(--c-zinc);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-paper);
+  /* 16px como mínimo: evita el zoom automático en iOS */
+  font-size: var(--fs-base);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8A8178;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline-offset: 1px;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--c-oxide);
+  box-shadow: inset 0 0 0 1px var(--c-oxide);
+}
+
+.field__error {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-oxide-dark);
+}
+
+/* ----- Contador ----- */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--c-paper);
+}
+
+.stepper__btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: none;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepper__btn:hover {
+  background: rgb(35 31 28 / 0.08);
+}
+
+.stepper__qty {
+  min-width: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Selector (barrio) ----- */
+.field select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--sp-2) 2.5rem var(--sp-2) var(--sp-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--c-ink) 50%) calc(100% - 1.15rem) 50% / 0.4rem 0.4rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--c-ink) 50%) calc(100% - 0.75rem) 50% / 0.4rem 0.4rem no-repeat,
+    var(--c-paper);
+  font-size: var(--fs-base);
+  appearance: none;
+}
+
+/* ----- Opción agotada ----- */
+.choice.is-sold-out span {
+  opacity: 0.55;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.choice.is-sold-out small {
+  text-decoration: none;
+}
+
+.choice input:disabled {
+  cursor: not-allowed;
+}

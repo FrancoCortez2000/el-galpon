@@ -1,0 +1,91 @@
+/* =============================================================================
+   HORARIOS Y DELIVERY
+   -----------------------------------------------------------------------------
+   Chapa gris acanalada (la misma textura del hero, sin pintar).
+   ============================================================================= */
+.info {
+  padding-block: var(--sp-8);
+  border-top: 3px solid var(--c-ink);
+  background-color: var(--c-sheet-dark);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.22), rgb(0 0 0 / 0.04) 50%, rgb(255 255 255 / 0.22));
+  background-size: 28px 100%;
+}
+
+.info .section-title {
+  margin-bottom: var(--sp-6);
+}
+
+.info__grid {
+  display: grid;
+  gap: var(--sp-7);
+}
+
+@media (min-width: 52em) {
+  .info__grid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: var(--sp-6);
+  }
+}
+
+.info__block {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  max-width: 36ch;
+}
+
+.info__block h3 {
+  font-size: var(--fs-2xl);
+  color: var(--c-oxide);
+}
+
+/* ----- Tabla de horarios ----- */
+.hours {
+  display: grid;
+}
+
+.hours__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-2) var(--sp-2);
+  border-bottom: 1px solid rgb(35 31 28 / 0.25);
+}
+
+.hours__row dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.hours__row dd span {
+  display: block;
+}
+
+.hours__row.is-today {
+  background: var(--c-mustard);
+  font-weight: 700;
+}
+
+.hours__today {
+  margin-left: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+/* ----- Zonas de delivery ----- */
+.zones {
+  display: grid;
+}
+
+.zones div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-1) 0;
+  border-bottom: 1px solid rgb(35 31 28 / 0.25);
+}
+
+.zones dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Galpón: techo a dos aguas sobre chapa roja -->
+  <rect width="64" height="64" rx="10" fill="#A32D1F"/>
+  <path d="M10 30 L32 14 L54 30 V52 H10 Z" fill="#F4EFE6"/>
+  <path d="M24 52 V36 H40 V52" fill="#A32D1F"/>
+  <path d="M32 36 V52" stroke="#F4EFE6" stroke-width="2"/>
+</svg>

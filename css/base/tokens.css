@@ -1,0 +1,76 @@
+/* =============================================================================
+   TOKENS DE DISEÑO
+   -----------------------------------------------------------------------------
+   Colores, tipografías, escala tipográfica y espaciados. Cambiar un valor acá
+   lo cambia en todo el sitio.
+
+   Concepto: un galpón de chapa. Rojo óxido de puerta pintada, chapa
+   galvanizada, tinta de esténcil, mostaza y papel kraft de envoltorio.
+   ============================================================================= */
+:root {
+  /* ----- Color ----- */
+  --c-oxide: #A32D1F;        /* rojo galpón: marca, botones principales */
+  --c-oxide-dark: #7E2116;   /* hover / sombras sobre rojo */
+  --c-sheet: #E3E5E2;        /* chapa galvanizada: fondo general */
+  --c-sheet-dark: #C9CDCA;   /* chapa en sombra: divisores, fondos alternos */
+  --c-zinc: #545C60;         /* textos secundarios */
+  --c-ink: #231F1C;          /* tinta: texto y contornos */
+  --c-mustard: #EDB422;      /* acento: CTA sobre rojo, etiquetas, foco */
+  --c-kraft: #D6B98C;        /* papel kraft: la comanda */
+  --c-kraft-dark: #B8955F;
+  --c-paper: #FBF8F1;        /* campos de formulario */
+  --c-paint: #F4EFE6;        /* pintura blanca sobre chapa */
+  --c-wood: #6E4626;         /* mostrador */
+  --c-green: #2F7A3E;        /* WhatsApp / abierto */
+
+  /* ----- Tipografía ----- */
+  --font-display: 'Big Shoulders Stencil', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala clásica (The Elements of Typographic Style): 14·16·18·21·24·36·48·72 */
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 3rem;
+  --fs-4xl: 4.5rem;
+  --fs-hero: clamp(4.25rem, 19vw, 15.5rem);
+
+  --lh-tight: 0.9;
+  --lh-body: 1.55;
+
+  /* ----- Espaciado (base 8) ----- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+
+  /* ----- Layout ----- */
+  --container: 76rem;
+  --gutter: 1rem;
+  --header-h: 4rem;
+  --order-w: 23.5rem;
+
+  /* ----- Formas ----- */
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+  --border: 2px solid var(--c-ink);
+  --shadow-print: 4px 4px 0 var(--c-ink);
+
+  /* ----- Movimiento ----- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: 2rem;
+  }
+}

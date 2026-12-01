@@ -1,0 +1,182 @@
+/* =============================================================================
+   ESTILOS GLOBALES
+   -----------------------------------------------------------------------------
+   Cuerpo, títulos, contenedor, foco y utilidades compartidas.
+   ============================================================================= */
+html {
+  scroll-behavior: smooth;
+  /* Las anclas no quedan tapadas por el header fijo */
+  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+}
+
+html.is-locked {
+  overflow: hidden;
+}
+
+body {
+  background: var(--c-sheet);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.has-order-bar {
+  padding-bottom: 5.5rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Título de sección: esténcil grande, alineado a la izquierda */
+.section-title {
+  font-size: clamp(var(--fs-3xl), 8vw, var(--fs-4xl));
+  font-variation-settings: 'opsz' 72;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+  margin-bottom: var(--sp-5);
+}
+
+.section-head p {
+  color: var(--c-zinc);
+}
+
+.link {
+  color: var(--c-oxide);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ----- Foco visible ----- */
+:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+/* ----- Estado abierto / cerrado ----- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.status::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  flex: none;
+}
+
+.status.is-open::before {
+  background: #5FD07A;
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgb(95 208 122 / 0.3);
+}
+
+.status.is-closed::before {
+  background: var(--c-mustard);
+  opacity: 1;
+}
+
+.status--plain.is-open::before {
+  background: var(--c-green);
+}
+
+/* ----- Accesibilidad ----- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--sp-2);
+  left: var(--sp-2);
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--c-ink);
+  color: var(--c-paint);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ----- Aviso breve (toast) ----- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  z-index: 60;
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-sm);
+  background: var(--c-ink);
+  color: var(--c-paint);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.5rem);
+  transition: opacity 0.2s, transform 0.2s var(--ease-out);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

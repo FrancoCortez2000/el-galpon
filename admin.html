@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel | El Galpón</title>
+  <!-- Pantalla interna: que no aparezca en buscadores -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#231F1C">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Stencil:opsz,wght@10..72,700..900&display=swap">
+
+  <!-- Reutiliza la base del sitio + estilos propios del panel -->
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/global.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/art.css">
+  <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+<body class="admin">
+  <!-- Filtro de las ilustraciones (igual que en index.html) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="print-offset" x="-10%" y="-10%" width="125%" height="125%">
+        <feOffset in="SourceAlpha" dx="6" dy="6" result="offset"/>
+        <feFlood flood-color="#231F1C" flood-opacity="0.2"/>
+        <feComposite in2="offset" operator="in" result="shadow"/>
+        <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="admin-bar">
+    <div class="admin-bar__inner">
+      <p class="admin-bar__brand">El Galpón <span>Panel</span></p>
+      <nav class="admin-tabs" data-tabs aria-label="Secciones del panel" hidden></nav>
+      <div class="admin-bar__user" data-user hidden>
+        <p><span data-user-name></span> <small data-user-role></small></p>
+        <button type="button" class="btn btn--ghost btn--sm" data-logout>Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <p class="admin-alert" data-alert role="alert" hidden></p>
+
+    <!-- Falta conectar la base -->
+    <section class="admin-panel" data-screen="setup" hidden>
+      <h1>Falta conectar la base de datos</h1>
+      <p>Completá <code>supabase.url</code> y <code>supabase.key</code> en <code>js/config.js</code>. La guía está en <code>docs/INSTALACION.md</code>.</p>
+      <p>Si ya están completos, revisá la conexión a internet: el panel necesita cargar la librería de Supabase.</p>
+    </section>
+
+    <!-- Ingreso -->
+    <section class="admin-panel" data-screen="login" hidden>
+      <h1>Entrar al panel</h1>
+      <form class="admin-login" data-login novalidate>
+        <div class="field">
+          <label class="field__label" for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-password">Clave</label>
+          <input id="f-password" name="password" type="password" autocomplete="current-password" required aria-describedby="e-login">
+        </div>
+        <p class="field__error" id="e-login" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary">Entrar</button>
+      </form>
+      <p class="muted">¿Te olvidaste la clave? Pedile al administrador que te asigne una nueva.</p>
+    </section>
+
+    <!-- Panel: cada sección se arma desde js/admin/views/ -->
+    <div data-screen="panel" hidden>
+      <section data-view="pedidos" hidden></section>
+      <section data-view="carta" hidden></section>
+      <section data-view="zonas" hidden></section>
+      <section data-view="ajustes" hidden></section>
+      <section data-view="ventas" hidden></section>
+    </div>
+  </main>
+
+  <!-- Ventana para editar productos y categorías -->
+  <dialog class="dialog" data-dialog aria-label="Editar"></dialog>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <!-- Librería oficial de Supabase (inicio de sesión y fotos) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" defer></script>
+
+  <!-- Base compartida con la página -->
+  <script src="js/config.js" defer></script>
+  <script src="js/data/menu.js" defer></script>
+  <script src="js/utils/helpers.js" defer></script>
+  <script src="js/modules/api.js" defer></script>
+  <script src="js/modules/catalog.js" defer></script>
+  <script src="js/modules/art.js" defer></script>
+
+  <!-- Panel -->
+  <script src="js/admin/client.js" defer></script>
+  <script src="js/admin/ui.js" defer></script>
+  <script src="js/admin/views/orders.js" defer></script>
+  <script src="js/admin/views/menu.js" defer></script>
+  <script src="js/admin/views/zones.js" defer></script>
+  <script src="js/admin/views/settings.js" defer></script>
+  <script src="js/admin/views/sales.js" defer></script>
+  <script src="js/admin/app.js" defer></script>
+</body>
+</html>

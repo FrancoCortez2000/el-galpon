@@ -1,0 +1,16 @@
+{
+  "name": "el-galpon",
+  "private": true,
+  "description": "Sitio de pedidos de El Galpón. El sitio es HTML/CSS/JS puro; esta carpeta de Node solo trae la CLI de Supabase para manejar la base de datos.",
+  "scripts": {
+    "db:login": "supabase login",
+    "db:link": "supabase link",
+    "db:nueva-migracion": "supabase migration new",
+    "db:estado": "supabase migration list",
+    "db:aplicar": "supabase db push",
+    "db:aplicar-con-ejemplo": "supabase db push --include-seed"
+  },
+  "devDependencies": {
+    "supabase": "^2.120.0"
+  }
+}
