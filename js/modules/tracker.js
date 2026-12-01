@@ -23,6 +23,16 @@ window.Galpon = window.Galpon || {};
   const MAX_AGE_MS = 48 * 60 * 60 * 1000; // la base solo responde pedidos de 48 h
   const FINAL = ['Entregado', 'Cancelado'];
 
+  /* Demo: el estado sale del tiempo desde que se hizo el pedido, así sigue
+     bien aunque se recargue la página. [desde (ms), estado], de mayor a menor. */
+  const DEMO_STEPS = [[60000, 'Entregado'], [35000, 'Listo'], [15000, 'En preparación']];
+  const DEMO_POLL_MS = 3000;
+
+  function demoStatus(elapsedMs) {
+    const step = DEMO_STEPS.find(([from]) => elapsedMs >= from);
+    return step ? step[1] : 'Nuevo';
+  }
+
   let order = null;
   let timer = null;
   let root, btn, pop;
@@ -93,9 +103,9 @@ window.Galpon = window.Galpon || {};
       <ol class="tracker__steps">
         ${list.map((s, i) => `<li class="${i < current ? 'is-done' : i === current ? 'is-current' : ''}"${i === current ? ' aria-current="step"' : ''}>${esc(s.label)}</li>`).join('')}
       </ol>`}
-      <p class="tracker__meta">${updated ? `Actualizado a las ${updated}. ` : ''}Se actualiza solo.</p>
+      <p class="tracker__meta">${order.demo ? 'Es una demo: el estado avanza solo.' : `${updated ? `Actualizado a las ${updated}. ` : ''}Se actualiza solo.`}</p>
       <div class="tracker__actions">
-        <a class="link" href="${esc(G.whatsapp.url(`Hola, consulto por mi pedido #${order.number}`))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        ${order.demo ? '' : `<a class="link" href="${esc(G.whatsapp.url(`Hola, consulto por mi pedido #${order.number}`))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`}
         <button type="button" class="tracker__stop" data-tracker-stop>Dejar de seguir</button>
       </div>`;
   }
@@ -113,22 +123,32 @@ window.Galpon = window.Galpon || {};
   }
 
   /* ------------------------------------------------------------ Consultas */
+  /** Aplica el estado nuevo: guarda, redibuja y avisa si cambió */
+  function applyStatus(status, mode) {
+    const changed = status !== order.status;
+    order.status = status;
+    order.mode = mode || order.mode;
+    order.checkedAt = Date.now();
+    if (FINAL.includes(order.status) && !order.finalAt) order.finalAt = Date.now();
+    save();
+    render();
+    if (changed) {
+      root.classList.add('is-changed');
+      G.ui.toast(`Tu pedido #${order.number}: ${labelOf(order)}`, { always: true });
+    }
+    if (FINAL.includes(order.status)) stopPolling();
+  }
+
   async function check() {
-    if (!order || !G.api.enabled()) return;
+    if (!order) return;
+    if (order.demo) {
+      applyStatus(demoStatus(Date.now() - order.createdAt));
+      return;
+    }
+    if (!G.api.enabled()) return;
     try {
       const res = await G.api.orderStatus(order.number, order.phone);
-      const changed = res.status !== order.status;
-      order.status = res.status;
-      order.mode = res.mode || order.mode;
-      order.checkedAt = Date.now();
-      if (FINAL.includes(order.status) && !order.finalAt) order.finalAt = Date.now();
-      save();
-      render();
-      if (changed) {
-        root.classList.add('is-changed');
-        G.ui.toast(`Tu pedido #${order.number}: ${labelOf(order)}`, { always: true });
-      }
-      if (FINAL.includes(order.status)) stopPolling();
+      applyStatus(res.status, res.mode);
     } catch (err) {
       /* Si la base ya no lo encuentra (borrado o vencido), dejamos de seguirlo.
          Si es un problema de conexión, reintenta en la próxima vuelta. */
@@ -141,7 +161,7 @@ window.Galpon = window.Galpon || {};
     if (!order || FINAL.includes(order.status)) return;
     timer = setInterval(() => {
       if (document.visibilityState === 'visible') check();
-    }, POLL_MS);
+    }, order.demo ? DEMO_POLL_MS : POLL_MS);
   }
 
   function stopPolling() {
@@ -151,6 +171,8 @@ window.Galpon = window.Galpon || {};
 
   /* ---------------------------------------------------------------- API */
   G.tracker = {
+    demoStatus,
+
     init() {
       root = $('[data-tracker]');
       if (!root) return;
@@ -174,7 +196,12 @@ window.Galpon = window.Galpon || {};
         if (document.visibilityState === 'visible' && timer) check();
       });
 
-      const saved = G.storage.get(STORAGE_KEY, null);
+      let saved = G.storage.get(STORAGE_KEY, null);
+      /* Un pedido real guardado sin base para consultarlo quedaría trabado: se descarta */
+      if (saved && !saved.demo && !G.api.enabled()) {
+        G.storage.remove(STORAGE_KEY);
+        saved = null;
+      }
       if (saved && !expired(saved)) {
         order = saved;
         render();
@@ -190,6 +217,14 @@ window.Galpon = window.Galpon || {};
     /** Empieza a seguir un pedido recién registrado (reemplaza al anterior) */
     start({ number, phone, mode }) {
       order = { number, phone, mode, status: 'Nuevo', createdAt: Date.now(), checkedAt: Date.now(), finalAt: null };
+      save();
+      render();
+      startPolling();
+    },
+
+    /** Demo: sigue un pedido que no existe; el estado avanza solo por tiempo */
+    startDemo({ number, mode }) {
+      order = { number, phone: '', mode, status: 'Nuevo', createdAt: Date.now(), checkedAt: Date.now(), finalAt: null, demo: true };
       save();
       render();
       startPolling();
