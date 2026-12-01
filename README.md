@@ -1,126 +1,114 @@
-# El Galpón — sitio de pedidos
+# El Galpón — web de pedidos para una hamburguesería
 
-Landing de una sola página para hacer pedidos (hamburguesas, bebidas y postres)
-más un panel de administración con usuario y clave. HTML, CSS y JavaScript
-puro, sin compilación. La base de datos es [Supabase](https://supabase.com)
-(plan gratis).
+Una página donde el cliente arma su pedido (hamburguesas, bebidas y postres),
+elige delivery o retiro y lo envía por WhatsApp. HTML, CSS y JavaScript puro:
+sin frameworks, sin dependencias y sin paso de compilación.
 
-| Página         | Para quién    | Qué hace                                                        |
-| -------------- | ------------- | --------------------------------------------------------------- |
-| `index.html`   | Clientes      | Carta, pedido y envío por WhatsApp                              |
-| `admin.html`   | El local      | Pedidos, carta, fotos, zonas, ajustes, horarios y ventas        |
+**Demo en vivo: https://francocortez2000.github.io/el-galpon/**
 
-## Documentación
+> Es un proyecto de portfolio: el local no existe y los pedidos no son reales.
+> En la demo, en vez de abrir WhatsApp, la página muestra el mensaje que le
+> llegaría al local.
 
-- **[docs/INSTALACION.md](docs/INSTALACION.md)**: crear la base en Supabase,
-  los usuarios y conectar el sitio (para quien instala, una sola vez).
-- **[docs/MANUAL-DEL-LOCAL.md](docs/MANUAL-DEL-LOCAL.md)**: cómo usar el panel
-  (para el local, sin términos técnicos).
+![Menú con la comanda del pedido](docs/captura.png)
 
-## Sin base de datos
+## Probala en un minuto
 
-Si `supabase.url` y `supabase.key` están vacíos en `js/config.js`, la página
-funciona igual con los datos de `js/config.js` y `js/data/menu.js`, y los
-pedidos llegan solo por WhatsApp. Es también el respaldo automático si la base
-no responde. El panel muestra qué falta configurar.
+1. Elegí una hamburguesa, cambiá de simple a doble (mirá cómo cae la capa
+   nueva) y sumale un extra.
+2. En **Tu pedido**, elegí delivery y un barrio: el envío se calcula solo, y
+   avisa cuánto falta para el envío gratis.
+3. Completá los datos y tocá **Enviar pedido**: aparece el mensaje armado,
+   listo para WhatsApp, con un número de pedido.
+4. Tocá **Ver el seguimiento**: el estado avanza solo (recibido, en
+   preparación, en camino, entregado), aunque recargues la página.
 
-## Lo que se cambia en archivos (no en el panel)
+Funciona igual en el celular: el pedido se abre como una hoja desde abajo.
 
-| Quiero cambiar…                                     | Archivo                |
-| --------------------------------------------------- | ---------------------- |
-| Conexión con la base                                | `js/config.js`         |
-| Medios de pago que se ofrecen                       | `js/config.js`         |
-| Ilustraciones de cada producto / carta de respaldo  | `js/data/menu.js`      |
-| Colores, tipografías, tamaños                       | `css/base/tokens.css`  |
-| Base de datos (tablas, reglas, funciones)           | `supabase/migrations/` |
+## Qué tiene de interesante
 
-### Inventar una hamburguesa ilustrada
+- **Ilustraciones hechas con código.** Cada hamburguesa es un SVG armado por
+  capas (pan, medallón, cheddar, panceta…). Al pasar de simple a doble solo
+  caen las capas nuevas. Respeta "reducir movimiento" del sistema.
+- **Pedido completo en el navegador.** Opciones por producto (tamaño, sabor),
+  extras, cantidades, delivery por barrio con costo propio, envío gratis desde
+  un monto, distintos medios de pago con vuelto o alias para transferir.
+- **Recuerda al cliente.** El pedido en curso y los datos de contacto quedan
+  guardados en el navegador para la próxima visita.
+- **Horarios reales.** Abierto/cerrado con turnos que cruzan la medianoche,
+  calculado con la hora de Argentina sin importar la zona horaria de quien
+  visita ("Cerrado. Abrimos mañana a las 19:30").
+- **Accesible.** Navegable con teclado, foco atrapado en la hoja del celular,
+  errores de formulario anunciados y con el foco en el primer campo a
+  corregir, avisos para lectores de pantalla y contraste cuidado.
+- **Números de pedido legibles.** Cuatro caracteres sin letras que se
+  confunden por teléfono (sin 0/O ni 1/I).
 
-Las ilustraciones se arman por capas (`art.base`, `art.stack`, `art.top`) en
-`js/data/menu.js` y se asocian al producto por su `id` (el mismo de la base).
-Combiná las capas existentes (`patty`, `cheddar`, `bacon`, `lettuce`, `egg`,
-`provoleta`…); para un ingrediente nuevo, agregalo a `LAYERS` en
-`js/modules/art.js`. Un producto cargado en el panel sin dibujo propio usa uno
-genérico de su categoría, o la foto si se le subió una.
+## Decisiones técnicas
+
+- **Sin framework ni build.** Para una página de este tamaño alcanza con
+  JavaScript moderno; carga rápido y se puede abrir con doble clic.
+- **Sin módulos ES, a propósito.** Los scripts se registran en un objeto
+  global (`window.Galpon`) y se cargan en orden con `defer`, para que la
+  página funcione incluso abierta como archivo local (`file://`), donde los
+  módulos ES no cargan.
+- **Un módulo por responsabilidad.** Carrito, carta, horarios, ilustraciones,
+  comanda, seguimiento y mensaje de WhatsApp están separados en `js/modules/`;
+  los datos del negocio viven en `js/config.js` y `js/data/menu.js`.
+- **CSS con tokens.** Colores, tipografías y espacios salen de variables en
+  `css/base/tokens.css`; el resto está separado por componente y sección.
+
+## Versión con backend (no publicada)
+
+El repositorio incluye también una versión completa con base de datos en
+[Supabase](https://supabase.com) (PostgreSQL) y un **panel de administración**
+(`admin.html`) con usuarios y roles. La demo publicada no la usa.
+
+- Pedidos que aparecen solos en el panel (se actualiza cada 10 segundos),
+  con estados (nuevo, en preparación, listo, entregado) que el cliente ve
+  desde la página.
+- Carta, fotos, extras, zonas de envío, horarios y ajustes editables desde el
+  panel, sin tocar código. Resumen de ventas.
+- Seguridad en la base: nadie accede a las tablas directamente, solo a
+  funciones que revisan el rol (visitante, cocina o admin). Al registrar un
+  pedido, la base **vuelve a calcular precios y envío**, así un cliente no
+  puede alterar el total. Para consultar un pedido se piden número **y**
+  teléfono.
+
+Migraciones en `supabase/migrations/`. Cómo instalarla: [docs/INSTALACION.md](docs/INSTALACION.md).
+Manual de uso del panel: [docs/MANUAL-DEL-LOCAL.md](docs/MANUAL-DEL-LOCAL.md).
+Para activarla: `demo: false` y los datos de Supabase en `js/config.js`.
+
+## Correrla en tu computadora
+
+Abrí `index.html` con doble clic, o servila con cualquier servidor estático:
+
+```bash
+npx serve .
+```
+
+Tests (Node 22 o superior, sin dependencias):
+
+```bash
+npm test
+```
 
 ## Estructura
 
 ```
-index.html                 página de pedidos
-admin.html                 panel de administración (no indexado)
-assets/favicon.svg
-assets/img/productos/      fotos de la carta (libres de uso, ver docs/CREDITOS-FOTOS.md)
-supabase/
-  config.toml              configuración de la CLI de Supabase
-  migrations/              cambios de la base, en orden (se aplican con la CLI)
-  seed.sql                 carta, zonas y ajustes de ejemplo (opcional)
-package.json               solo trae la CLI de Supabase (npm install)
-docs/                      instalación, manual del local y créditos de las fotos
-css/
-  base/        tokens.css (variables), reset.css, global.css
-  components/  buttons.css, forms.css, art.css
-  sections/    header, hero, steps, menu, order, info, footer
-  pages/       admin.css
-js/
-  config.js                datos del negocio + conexión con la base
-  data/menu.js             carta de respaldo e ilustraciones
-  utils/helpers.js         DOM, dinero, texto, portapapeles, localStorage
-  modules/                 página pública (y piezas que usa el panel)
-    api.js                 conexión con la base (carta y registro de pedidos)
-    remote.js              trae la carta de la base y la aplica
-    catalog.js             búsquedas en la carta, zonas y totales
-    cart.js                estado del pedido (persiste en el navegador)
-    hours.js               abierto/cerrado y tabla de horarios
-    art.js                 ilustraciones SVG por capas
-    menu.js                dibuja el menú y maneja "Agregar"
-    order.js               comanda: pedido → datos → enviado (+ registro)
-    tracker.js             seguimiento del pedido (ícono en el header)
-    whatsapp.js            arma el mensaje y el link al chat
-    ui.js                  hoja del pedido en celulares, avisos, zonas
-  main.js                  arranque de la página
-  admin/                   panel
-    client.js              sesión, llamadas a la base y subida de fotos
-    ui.js                  avisos, confirmaciones y ventana de edición
-    app.js                 ingreso, roles y navegación entre secciones
-    views/                 orders (Pedidos), menu (Carta), zones, settings, sales
+index.html             página de pedidos
+admin.html             panel de administración (versión con backend)
+css/                   tokens, componentes y secciones
+js/config.js           datos del negocio y modo demo
+js/data/menu.js        carta e ilustraciones
+js/modules/            carrito, carta, comanda, horarios, seguimiento…
+js/admin/              panel (versión con backend)
+supabase/              base de datos: tablas, funciones y reglas
+tests/                 tests de la lógica (node --test)
+.github/workflows/     publicación en GitHub Pages (solo el sitio público)
 ```
 
-Todos los scripts se registran en el objeto global `window.Galpon` y se cargan
-en orden desde el HTML (no se usan módulos ES para que la página funcione sin
-servidor). El panel usa además la librería oficial `supabase-js` desde CDN.
+## Créditos
 
-## Cómo funciona un pedido
-
-1. El cliente arma el pedido con la carta de la base (con copia en el
-   navegador para que la página cargue al instante).
-2. Al tocar **Enviar pedido por WhatsApp** se genera un número de pedido
-   (ej. `#K7Q4`) y:
-   - se abre WhatsApp con el pedido escrito y ese número;
-   - en paralelo, el pedido se registra con la función `create_order`, que
-     **vuelve a calcular precios y envío** con los datos de la base.
-3. El local lo ve en **Pedidos** del panel y lo mueve de estado.
-4. El cliente ve ese estado en la página (ícono del header, `tracker.js`).
-   La función `order_status` pide número **y** teléfono, así nadie puede
-   consultar un pedido ajeno.
-
-Cada línea del pedido es producto + opción + extras. Los extras se definen
-una vez (panel → Carta → Extras) y cada producto elige cuáles admite;
-`create_order` rechaza extras que el producto no admite o que están agotados.
-
-## Seguridad
-
-- Nadie accede a las tablas directamente: solo a funciones, y cada una revisa
-  el rol (visitante, cocina o admin). Detalle en `supabase/migrations/`.
-- La clave pública de Supabase va en el sitio a propósito; la secreta nunca.
-- Solo un admin puede subir fotos.
-
-## Cómo escalar
-
-- **Pago online (Mercado Pago):** necesita una función de servidor (Supabase
-  Edge Functions) para crear el cobro y confirmar el pago.
-- **Extras por producto (papas cheddar, medallón extra):** el carrito agrupa
-  por `producto + variante`; sumar extras implica extender la clave de línea
-  en `js/modules/cart.js` y la validación en `create_order`.
-- **Sección nueva en el panel:** un archivo en `js/admin/views/`, su
-  `<section data-view>` en `admin.html` y una entrada en `SECTIONS` de
-  `js/admin/app.js` con los roles que la ven.
+Fotos de la carta con licencia CC0 / dominio público: detalle en
+[docs/CREDITOS-FOTOS.md](docs/CREDITOS-FOTOS.md).
